@@ -10,7 +10,7 @@ CONTACT = "support@projectAlamo.com.au"
 # Changes whenever the stylesheet does, so browsers fetch the new one right
 # after a deploy instead of using a cached copy.
 CSS_VERSION = hashlib.sha256(open("assets/site.css", "rb").read()).hexdigest()[:10]
-UPDATED = "12 October 2026"
+UPDATED = "22 November 2026"
 
 
 def page(file, title, body, description):
@@ -253,6 +253,11 @@ page("privacy.html", "Privacy policy — Farenwide", f"""
         <li><strong>Google Firebase</strong> handles accounts and travel parties, as described above.
           See <a href="https://firebase.google.com/support/privacy">Firebase privacy</a>.</li>
         <li><strong>Apple, Google and Facebook sign-in</strong>, if you choose them.</li>
+        <li><strong>Purchases</strong>, if you make any, are handled by the App Store or Google Play;
+          we never see your payment details. <strong>RevenueCat</strong> confirms purchases with
+          the store, linked to your account&rsquo;s identifier, so we can add your credits. We keep
+          your plan, credit balance and a record of each purchase with your account.
+          See <a href="https://www.revenuecat.com/privacy/">RevenueCat&rsquo;s privacy policy</a>.</li>
         <li><strong>Google Gemini</strong>, run on Google Cloud, powers the optional AI features,
           which need you to be signed in. (We may instead use Anthropic&rsquo;s Claude, also run on
           Google Cloud; this page will say so.) The <em>travel assistant</em> receives your messages
@@ -351,6 +356,29 @@ page("terms.html", "Terms of use — Farenwide", f"""
       <p>You own what you create. When you share items with a travel party, you let its members
         see them in the app. You can stop sharing or delete them at any time.</p>
 
+      <h2>Purchases, subscriptions and credits</h2>
+      <p>Farenwide is free to use. AI features use credits: free accounts get starter credits,
+        and you can buy more, a Trip Pass, or Farenwide Plus.</p>
+      <ul>
+        <li><strong>Farenwide Plus</strong> is a monthly or annual subscription that adds credits
+          each period, as shown in the app when you subscribe. It renews automatically at the
+          price shown until you cancel. Payment is charged to your Apple or Google account when
+          you confirm, and each renewal is charged within 24 hours before the period ends unless
+          you turn off auto-renew before then.</li>
+        <li><strong>Pausing or cancelling:</strong> manage your subscription in your App Store or
+          Google Play account settings. When you cancel, Plus lasts until the end of the period
+          you&rsquo;ve paid for, and you keep the credits you have.</li>
+        <li><strong>A Trip Pass</strong> gives Plus for the number of days shown, plus credits.
+          It doesn&rsquo;t renew.</li>
+        <li><strong>Credits</strong> you buy or receive don&rsquo;t expire, have no cash value,
+          can&rsquo;t be transferred, and are only for Farenwide&rsquo;s AI features. What each AI
+          feature costs is shown in the app and may change.</li>
+        <li><strong>Refunds</strong> are handled by Apple or Google under their policies. Nothing in
+          these terms limits your rights under the Australian Consumer Law.</li>
+      </ul>
+      <p>Deleting your account doesn&rsquo;t cancel a subscription; cancel it in your App Store or
+        Google Play account first. Credits are lost when the account is deleted.</p>
+
       <h2>Maps and routes</h2>
       <p>Maps, routes, travel times and place information come from third parties and may be
         inaccurate or out of date. Always use your own judgement while travelling.</p>
@@ -419,6 +447,27 @@ page("support.html", "Support — Farenwide", f"""
       <p><strong>Who can see my journal?</strong> Only you, unless you open an item and switch on
         <em>Share with travel party</em>.</p>
       <p><strong>How do I delete my data?</strong> See <a href="delete-account.html">Delete your data</a>.</p>
+
+      <h2>Plus and AI credits</h2>
+      <p><strong>Can I buy Plus or credits for my kids?</strong> Yes. Give each child their own
+        Farenwide account and their own Apple ID (with
+        <a href="https://support.apple.com/en-au/108380">Family Sharing</a>) or Google account (with
+        <a href="https://support.google.com/families/answer/7101025">Google Family Link</a>). They buy in
+        Farenwide on their own phone, and the purchase is charged to your payment method; you can
+        approve each one with Ask to Buy or Family Link. Each child keeps their own credits and their
+        own Plus, separate from everyone else&rsquo;s.</p>
+      <p><strong>Can we share one subscription across the family?</strong> Not at the moment. Each
+        Farenwide account needs its own Plus, or can top up with credit packs.</p>
+      <p><strong>Can I move credits to another account?</strong> No. Credits stay with the Farenwide
+        account that bought or earned them.</p>
+      <p><strong>I use two Farenwide accounts with the same Apple ID or Google account.</strong>
+        App stores allow one Plus subscription per Apple ID or Google account, so only one of your
+        Farenwide accounts can have Plus at a time. Buying or tapping <em>Restore purchases</em> in the
+        other account moves Plus there. Credits always stay where they are.</p>
+      <p><strong>How do I pause, cancel or switch plans?</strong> In Farenwide, open
+        <em>Farenwide Plus</em> and use the buttons under your plan, or manage it in your App Store or
+        Google Play subscriptions. Pausing keeps Plus until the end of the period you&rsquo;ve paid for,
+        and you keep all your credits.</p>
     </article>
 """, "Get help with Farenwide.")
 
