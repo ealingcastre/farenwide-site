@@ -179,20 +179,106 @@ STORY = """
     </script>
 """
 
-page("index.html", "Farenwide — plan, journal and relive your trips", f"""
+APP_STORE = "https://apps.apple.com/app/id6824865459"
+GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.projectAlamo.farenwide"
+
+GET_APP = f"""      <div class="get">
+        <a class="badge" href="{APP_STORE}" target="_blank" rel="noopener">Download on the App Store</a>
+        <a class="badge" href="{GOOGLE_PLAY}" target="_blank" rel="noopener">Get it on Google Play</a>
+        <span class="soon">Free &middot; iPhone and Android &middot; English and 日本語</span>
+      </div>
+"""
+
+# The whole app in three steps, right under the hero, so the page makes sense
+# before anyone scrolls.
+STEPS = """
+    <section class="steps3" aria-label="How Farenwide works">
+""" + "".join(f"""      <div class="step" style="--accent:var(--{key})">
+        <span class="section-label"><span class="dot"></span>{n}. {verb}</span>
+        <p>{text}</p>
+      </div>
+""" for n, (key, verb, text) in enumerate([
+    ("plan", "Plan it", "Pin places on the map, sort them into days and see the route between them. Plan with friends, or let the AI assistant suggest ideas."),
+    ("journal", "Live it", "Farenwide records the path you travel. Add photos, videos, voice memos and notes right where they happened."),
+    ("playback", "Relive it", "Watch the whole trip play back on the map, or turn it into a vertical story video set to music, ready for TikTok, Reels and Shorts."),
+], 1)) + """    </section>
+"""
+
+PARTY = """
+    <section class="spotlight" style="--accent:var(--party)">
+      <span class="section-label"><span class="dot"></span>Travel party</span>
+      <h2>One trip, everyone&rsquo;s story</h2>
+      <p>Invite friends or family with a simple code. You plan the days together, and while
+        you travel each person records their own path and moments. Back home, everyone&rsquo;s
+        journey plays back together on one map. Each person chooses what to share, and the
+        rest of their journal stays private.</p>
+    </section>
+"""
+
+WHY = """
+    <section class="why" aria-labelledby="why-title">
+      <h2 id="why-title">Why Farenwide</h2>
+      <div class="why-grid">
+""" + "".join(f"""        <div class="card"><h3>{title}</h3><p>{text}</p></div>
+""" for title, text in [
+    ("Before, during and after",
+     "One app for the whole trip: plan it, record it and relive it, without copying your "
+     "plans into a journal app afterwards."),
+    ("Free where it counts",
+     "Planning, the journal, travel parties, map playback and story videos are all free. "
+     "Only the AI features use credits."),
+    ("Music included",
+     "Story videos come with a built-in music library, made for Farenwide and free to share. "
+     "No extra subscription needed."),
+    ("Private by default",
+     "Solo trips stay on your phone, and you don&rsquo;t need an account until you share. "
+     "No ads, and no tracking. <a href=\"privacy.html\">Read how</a>."),
+]) + """      </div>
+    </section>
+"""
+
+PRICING = f"""
+    <section class="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Free to use. Pay only for AI.</h2>
+      <p class="lead">Everything above is free. The AI assistant and AI stories use credits.
+        A question costs 1 credit and an AI story costs 15.</p>
+      <div class="price-grid">
+        <div class="card"><h3>Free</h3><p class="price">35 credits</p>
+          <p>Free once you sign up and confirm your email. That&rsquo;s enough for an AI story and
+            20 questions.</p></div>
+        <div class="card featured"><h3>Farenwide Plus</h3><p class="price">A$3.99/month or A$34.99/year</p>
+          <p>150 credits a month, rising the longer you stay, or 2,400 a year up front. Pause
+            any time and keep your credits.</p></div>
+        <div class="card"><h3>Trip Pass</h3><p class="price">A$7.99</p>
+          <p>30 days of Plus and 150 credits for one big trip. It doesn&rsquo;t renew.</p></div>
+        <div class="card"><h3>Credit packs</h3><p class="price">From A$2.99</p>
+          <p>Top up 100, 300 or 1,000 credits. Bought credits never expire.</p></div>
+      </div>
+      <p class="fine">Prices shown in Australian dollars. Your App Store or Google Play shows the
+        price in your currency. See the <a href="terms.html">terms of use</a>.</p>
+    </section>
+"""
+
+page("index.html", "Farenwide — plan your trip together, record it, relive it as a story", f"""
     <section class="hero">
       <img src="assets/icon.png" alt="Farenwide app icon">
-      <h1>Plan it. Live it. Relive it.</h1>
-      <p class="lead">Farenwide is a travel app for planning your days, journaling as you go,
-        and playing your trip back on the map &mdash; on your own or with your travel party.</p>
-      <div class="get">
-        <a class="badge" href="https://play.google.com/store/apps/details?id=com.projectAlamo.farenwide"
-          target="_blank" rel="noopener">Get it on Google Play</a>
-        <span class="soon">Coming soon to iPhone</span>
-      </div>
-    </section>
+      <p class="tagline">Plan it. Live it. Relive it.</p>
+      <h1>Your trip, from first plan to story video</h1>
+      <p class="lead">Farenwide is a free travel app that plans your trip, records it as you
+        go, and turns it into a story video to share. One app for the whole trip, solo or with
+        friends.</p>
+{GET_APP}    </section>
+{STEPS}
 {STORY}
-{FEATURES}""", "Farenwide: plan your days, journal as you go, and relive your trips on the map.")
+{PARTY}
+{WHY}
+{FEATURES}
+{PRICING}
+    <section class="hero closing">
+      <h2>Ready for the next trip?</h2>
+{GET_APP}    </section>
+""", "Farenwide is a free travel app: plan your trip with friends, record it as you go, "
+     "and relive it on the map or as a story video set to music.")
 
 
 page("privacy.html", "Privacy policy — Farenwide", f"""
